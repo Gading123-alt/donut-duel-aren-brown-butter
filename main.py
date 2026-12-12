@@ -1,25 +1,30 @@
-"""Donut Duel: Recipes Go Head to Head - make.fun entry.
-
-Maple brown-butter potato donuts: dough and glaze each weighed in grams
-with percentages closing at exactly 100%, plus functional fixes.
-"""
-
 import os
-from pathlib import Path
 
-ENTRY = """MAPLE BROWN-BUTTER POTATO DONUTS (12)
-Dough 600g: bread flour 300g (50%), whole milk 120g (20%), mashed potato 36g (6%), egg 48g (8%), sugar 42g (7%), soft butter 42g (7%), instant yeast 6g (1%), fine salt 6g (1%) = 100%.
-1) Whisk lukewarm milk, potato, egg, sugar and yeast; add flour, mix to shaggy, rest 20 min. 2) Knead in salt, then butter gradually, 8-10 min to windowpane. 3) Proof covered 60-75 min at 24°C until doubled. 4) Roll 12mm thick, cut twelve 7cm rings, proof 30-40 min until puffy and a fingertip dent springs back slowly. 5) Fry in neutral oil at 175°C, 60-75 sec per side to deep gold; drain 2 min on a rack.
-Glaze 200g: powdered sugar 140g (70%), maple syrup 36g (18%), brown butter 16g (8%), milk 8g (4%) = 100%. Brown butter till nutty, whisk all smooth, dip warm tops, scatter 36g toasted chopped pecans (3g per donut).
-Fixes: dense = oil under 170°C or short proof, wait for slow spring-back; greasy = cool oil or overproofing, fry a test ring and hold 175°C."""
+ENTRY = (
+    "Brown-butter miso-caramel donuts (12). "
+    "Dough 600g=100%: bread flour 318g (53%), whole milk 144g (24%), "
+    "egg 50g (8.3%), soft butter 48g (8%), sugar 30g (5%), instant yeast 6g (1%), "
+    "fine salt 4g (0.7%). Whisk yeast into milk at 35C, rest 5 min. Mix all but "
+    "butter 4 min, add butter in 3 pieces, knead 8 min to windowpane. "
+    "Rise 60-75 min at 26C until doubled. Roll 12mm thick, cut 8cm rings, proof "
+    "35-45 min until a fingertip dent springs back halfway. Fry in oil at "
+    "175C, 60-75 seconds per side, at most 4 at once so the oil stays above 168C; "
+    "drain on a rack 2 min. Glaze: brown 60g butter until it smells nutty, whisk in "
+    "180g icing sugar, 45g warm milk, 12g white miso and 2g salt; dip warm donuts "
+    "once, set 10 min. Fixes: greasy crumb means oil under 168C, reheat "
+    "before the next batch; dense rings were under-proofed, give them 10 min more; "
+    "dark outside but raw centre means oil over 182C, drop to 172C. Eat within "
+    "4 hours: crisp shell, custardy crumb, salted-caramel depth."
+)
 
 
-def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    target = out_dir / "entry.txt"
-    target.write_text(ENTRY + "\n", encoding="utf-8")
-    target.chmod(0o644)
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(ENTRY)
+    os.chmod(path, 0o644)
 
 
 if __name__ == "__main__":
